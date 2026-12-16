@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""日报清洗：按 date×channel 去重，保留原行号与缺失收入标记。202364017 李耔函"""
+"""日报清洗：按 date×channel 去重，保留原行号与缺失收入标记。202364008 郝昱婷"""
 import csv, os, argparse
 ap=argparse.ArgumentParser(); ap.add_argument("--raw",required=True); ap.add_argument("--out",required=True)
 a=ap.parse_args(); os.makedirs(a.out,exist_ok=True)
