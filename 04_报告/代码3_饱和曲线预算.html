@@ -1,10 +1,11 @@
 <html><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;width:1000px;height:560px;background:#0d1b2a;color:#d6e4f0;
-font-family:"Consolas","Courier New",monospace}
-.bar{background:#13293d;padding:12px 18px;border-bottom:1px solid #1e3a54;color:#8ab4e0;font-size:13px}
-.who{float:right;color:#ffd479;font-weight:bold}
-pre{font-size:12.5px;line-height:1.55;margin:16px 20px;color:#dbe7f3}
-.cap{position:absolute;bottom:16px;left:20px;color:#6f96bd;font-size:12px}
-</style></head><body><div class="bar">代码3_饱和曲线预算 <span class="who">202364008 郝昱婷</span></div><pre> 168      for name, key in zip(models, keys):
+font-family:"Consolas","Courier New",monospace;overflow:hidden}
+.bar{background:#13293d;padding:11px 18px 9px;border-bottom:1px solid #1e3a54;color:#8ab4e0;font-size:13px}
+.bar .t{font-weight:bold;color:#b9d4ef}
+.bar .cap{display:block;margin-top:4px;color:#6f96bd;font-size:11px;font-weight:normal}
+.who{float:right;color:#ffd479;font-weight:bold;font-size:13px}
+pre{font-size:12px;line-height:1.5;margin:14px 20px;color:#dbe7f3}
+</style></head><body><div class="bar"><span class="t">代码3_饱和曲线预算</span> <span class="who">202364008 郝昱婷</span><span class="cap">边际递减响应与 share 约束下总预算守恒优化</span></div><pre> 168      for name, key in zip(models, keys):
  169          res = attribute(journeys, key)
  170          model_results[key] = res
  171          total = sum(res.values())
@@ -27,4 +28,4 @@ pre{font-size:12.5px;line-height:1.55;margin:16px 20px;color:#dbe7f3}
  188      口径说明：约束表同时给了 min_share/max_share 与 min_daily_spend/max_daily_spend。
  189      后者与实际日报量级不符（如信息流实际日均约 5496 元，而 max_daily_spend=1600），
  190      是不同口径的日预算示例值；本题预算优化以 share 比例约束为准（其上下限之和覆盖 100%，
- 191      且四渠道实际占比均落在 share 区间内），daily_spend 仅作参考并单列说明。</pre><div class="cap">边际递减响应与 share 约束下总预算守恒优化</div></body></html>
+ 191      且四渠道实际占比均落在 share 区间内），daily_spend 仅作参考并单列说明。</pre></body></html>
