@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成带学号姓名标识的代码截图 HTML（供 Edge 渲染 PNG）。作者：202364017 李耔函"""
+"""生成带学号姓名标识的代码截图 HTML（供 Edge 渲染 PNG）。作者：202364008 郝昱婷"""
 import os, html
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(BASE, "04_报告")
@@ -26,7 +26,7 @@ pre{font-size:12.5px;line-height:1.55;margin:16px 20px;color:#dbe7f3}
 """
 if __name__ == "__main__":
     for title, code, cap in SHOTS:
-        body = (f'<div class="bar">{html.escape(title)} <span class="who">202364017 李耔函</span></div>'
+        body = (f'<div class="bar">{html.escape(title)} <span class="who">202364008 郝昱婷</span></div>'
                 f'<pre>{html.escape(code)}</pre><div class="cap">{html.escape(cap)}</div>')
         p = os.path.join(OUT, title+".html")
         open(p,"w",encoding="utf-8").write(f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body}</body></html>')
