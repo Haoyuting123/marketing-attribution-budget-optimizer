@@ -1,0 +1,32 @@
+﻿文件,字段名,类型,业务含义,是否必填,样本值,缺失率,证据来源
+ad_spend_daily.csv,date,日期,投放日期,是,2026-06-25,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+ad_spend_daily.csv,channel,文本,投放渠道,是,搜索广告,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+ad_spend_daily.csv,spend,数值,当日消耗（元）,是,2841.26,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+ad_spend_daily.csv,impressions,整数,曝光量,是,117710,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+ad_spend_daily.csv,clicks,整数,点击量,是,5000,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+ad_spend_daily.csv,conversions,整数,平台归因转化数,是,142,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+ad_spend_daily.csv,revenue,数值,平台 last-click 归因收入（元），可空,否,49083.59,2.54%,题目素材包 03_字段清单.csv + 原始CSV首行
+journeys.csv,journey_id,文本,旅程编号,是,J00001,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+journeys.csv,user_id,文本,匿名用户编号（脱敏）,是,U038755,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+journeys.csv,start_date,日期,旅程开始日期,是,2026-10-24,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+journeys.csv,channel_path,文本,触点路径，>分隔,是,搜索广告,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+journeys.csv,touch_count,整数,触点数量,是,1,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+journeys.csv,converted,整数,是否转化 0/1,是,0,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+journeys.csv,revenue,数值,转化收入（元）,是,0,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+ab_test.csv,test_id,文本,测试编号,是,T01,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+ab_test.csv,group,文本,分组名称,是,控制组,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+ab_test.csv,users,整数,组内用户数,是,5000,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+ab_test.csv,conversions,整数,组内转化数,是,210,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+ab_test.csv,revenue,数值,组内收入,是,46200,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+budget_constraints.csv,channel,文本,渠道,是,搜索广告,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+budget_constraints.csv,min_share,数值,预算占比下限,是,0.2,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+budget_constraints.csv,max_share,数值,预算占比上限,是,0.45,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+budget_constraints.csv,min_daily_spend,数值,日消耗下限（示例口径）,是,600,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+budget_constraints.csv,max_daily_spend,数值,日消耗上限（示例口径）,是,1200,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+campaign_calendar.csv,campaign_id,文本,活动编号,是,C001,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+campaign_calendar.csv,campaign_name,文本,活动名称,是,618大促,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+campaign_calendar.csv,primary_channel,文本,主投渠道,是,信息流,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+campaign_calendar.csv,start_date,日期,开始日期,是,2026-05-25,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+campaign_calendar.csv,end_date,日期,结束日期,是,2026-06-20,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+campaign_calendar.csv,budget,数值,活动预算,是,180000,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
+campaign_calendar.csv,objective,文本,活动目标,是,转化,0.00%,题目素材包 03_字段清单.csv + 原始CSV首行
