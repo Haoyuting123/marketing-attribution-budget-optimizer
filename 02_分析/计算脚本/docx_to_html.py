@@ -8,6 +8,7 @@ DOCX = os.path.join(BASE, "04_报告", "202364008_郝昱婷_D_分析报告.docx"
 OUT = os.path.join(BASE, "04_报告", "_report_html.html")
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 
 with zipfile.ZipFile(DOCX) as z:
     xml = z.read("word/document.xml")
@@ -19,7 +20,7 @@ root = ET.fromstring(xml)
 def para_html(para):
     txt = "".join(t.text or "" for t in para.iter(W+"t"))
     imgs = []
-    for b in para.iter(W+"blip"):
+    for b in list(para.iter(A+"blip")) + list(para.iter(W+"blip")):
         rid = b.get(R+"embed")
         if rid in relmap:
             data = media.get("word/"+relmap[rid], b"")
