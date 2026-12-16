@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """题目D 过程留痕生成：数据字典、异常清单、指标口径卡、澄清单、决策日志、质疑回应、AI纠错记录。
-作者：202364017 李耔函
+作者：202364008 郝昱婷
 """
 import os, csv, json, argparse, collections
 
