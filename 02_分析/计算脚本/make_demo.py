@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""题目D 演示视频分镜 HTML 生成（Edge 截图后 ffmpeg 合成）。作者：202364017 李耔函"""
+"""题目D 演示视频分镜 HTML 生成（Edge 截图后 ffmpeg 合成）。作者：202364008 郝昱婷"""
 import os, html
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MAT = os.path.join(BASE, "05_演示", "视频素材")
@@ -11,7 +11,7 @@ APP = os.path.join(BASE, "03_应用")
 # (标题, 讲解要点, 图片路径, 模式)
 SLIDES = [
  ("封面：题目D 全渠道营销投放归因与预算优化", [
-  "我是23级大数据（商务大数据分析方向）班李耔函，学号202364017。",
+  "我是23级大数据（商务大数据分析方向）班郝昱婷，学号202364008。",
   "本题基于澜图家居六个月投放数据，完成多归因模型与预算优化。",
   "交付包含：可复现计算脚本、交互式看板、分析报告与完整过程留痕。",
  ], None, None),
@@ -39,7 +39,7 @@ SLIDES = [
   "看板支持渠道、月份、指标、归因模型、预算情景五类切换，图表与明细同源。",
   "四个KPI卡片展示平台收入、总消耗、转化数与缺失收入行。",
   "离线单文件HTML，双击即可打开；已验证本地与在线登录均有效。",
- ], os.path.join(BASE,"_dashD.png"), "img"),
+ ], os.path.join(MAT,"看板截图.png"), "img"),
  ("S3 变更响应与质疑回应", [
   "CPM上涨18%后信息流仍在下限25.08%——变更被约束吸收，如实记录不变。",
   "短视频仅30天数据、缺预算约束，纳入口径表但不分配预算。",
@@ -85,7 +85,7 @@ def slide(title, pts, img, mode, idx):
 <div class="wrap"><div class="brand">全渠道营销投放归因与预算优化 · 期末大作业演示</div>
 <h1>{html.escape(title)}</h1><div class="rule"></div>
 <div class="cols"><div class="points">{p}</div>{media}</div></div>
-<div class="num">{idx:02d} / 08</div><div class="foot">202364017 李耔函 · 23级大数据（商务大数据分析方向）班 · 指导教师 孙智广</div>
+<div class="num">{idx:02d} / 08</div><div class="foot">202364008 郝昱婷 · 23级大数据（商务大数据分析方向）班 · 指导教师 孙智广</div>
 </body></html>"""
 
 if __name__ == "__main__":
