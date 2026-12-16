@@ -89,7 +89,21 @@ img_map = {
  "图1 不同归因模型下的渠道贡献对比。": "图1_不同归因模型下的渠道贡献对比.png",
  "图2 三组弹性假设下的预计增量收入。": "图2_三组弹性假设下的预计增量收入.png",
  "图3 投放月度趋势与活动期标注。": "图3_投放月度趋势与活动期标注.png",
+ "代码1 读取与清洗。": "代码1_读取与清洗.png",
+ "代码2 四模型归因。": "代码2_四模型归因.png",
+ "代码3 饱和曲线预算。": "代码3_饱和曲线预算.png",
 }
+
+# 按图片实际宽高比计算显示尺寸（统一显示宽度约 15.2cm）
+def img_size(fn):
+    import struct
+    path = os.path.join(IMGDIR, fn)
+    with open(path, "rb") as f:
+        f.read(16)
+        w, h = struct.unpack(">II", f.read(8))
+    cx = 5486400  # 15.24cm
+    cy = int(cx * h / w)
+    return cx, cy
 TABLES = {
  "四模型": (["模型","搜索广告","信息流","社交种草","邮件营销"],
    [["last-click","359,037.90 / 65.28%","63,634.81 / 11.57%","112,035.36 / 20.37%","15,319.14 / 2.79%"],
@@ -114,7 +128,7 @@ for text, kind in CONTENT:
         if text.startswith(prefix):
             rid = f"rIdImg{len(img_rids)+10}"
             img_rids[rid] = fn
-            cx, cy = 5486400, 2817600  # 15.2cm 宽，按比例
+            cx, cy = img_size(fn)
             body.append(p("", "cap", img=(rid, cx, cy)))
             break
     if text.startswith("四模型归因结果："):
