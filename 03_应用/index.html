@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全渠道营销投放归因与预算优化看板 · 202364017 李耔函</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei","SimHei",sans-serif;background:#f3f6fa;color:#1f2937}
+.wrap{max-width:1360px;margin:0 auto;padding:22px}
+header{background:linear-gradient(135deg,#0f2740,#16324f);color:#fff;border-radius:12px;padding:22px 28px;margin-bottom:18px}
+header h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:#9db8d6;font-size:13px}
+.badge{display:inline-block;background:#1e4f8a;color:#cfe4ff;border-radius:4px;padding:2px 8px;font-size:12px;margin-top:10px}
+.card{background:#fff;border-radius:10px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:10px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.kpi b{display:block;font-size:24px;color:#16324f}.kpi span{font-size:12px;color:#6b7280}
+.kpi em{font-style:normal;font-size:11px;color:#2f6fed;display:block;margin-top:4px}
+.ctrl{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.ctrl label{font-size:13px;color:#4b5563;font-weight:bold}
+select,button{font-family:inherit;font-size:13px;padding:6px 10px;border:1px solid #d1d5db;border-radius:6px;background:#fff;color:#1f2937}
+button.active{background:#2f6fed;color:#fff;border-color:#2f6fed}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+h2{font-size:16px;color:#16324f;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eef1f4;padding:7px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}th{background:#f8fafc;color:#4b5563}
+.bar{height:13px;background:#e5e7eb;border-radius:3px;position:relative;min-width:120px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#2f6fed;border-radius:3px}
+.note{font-size:12px;color:#6b7280;margin-top:8px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hint{color:#b45309;background:#fff7ed;border-radius:6px;padding:8px 12px;font-size:12px;margin-bottom:12px}
+</style></head><body><div class="wrap">
+<header><h1>全渠道营销投放归因与预算优化看板</h1>
+<p>澜图家居 · 2026-05 至 2026-10 · 数据源：题目D材料包（日报 / 用户旅程 / A/B / 预算约束）</p>
+<div class="badge">202364017 李耔函 · 23级大数据（商务大数据分析方向）班 · 指导教师 孙智广</div></header>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="card"><div class="hint">口径提示：日报收入为平台 last-click 口径（25.57 百万元，缺失收入单列），不可与旅程转化收入（55.00 万元）直接相减。</div>
+<div class="ctrl">
+  <label>渠道 <select id="fch"><option value="all">全部</option></select></label>
+  <label>月份 <select id="fmon"><option value="all">全部</option></select></label>
+  <label>指标 <select id="fmetric"><option value="sp">消耗</option><option value="clk">点击</option><option value="Imp">曝光</option><option value="cv">转化</option><option value="rev">收入(缺失单列)</option></select></label>
+  <button id="reset">重置筛选</button>
+</div>
+<div id="sliceInfo" class="note"></div>
+<table id="sliceTable"></table></div>
+
+<div class="grid2">
+<div class="card"><h2>四种归因模型 · 渠道贡献占比</h2>
+  <div class="ctrl"><label>模型 <select id="fmodel"></select></label></div>
+  <table id="attrTable"></table><div class="note" id="attrNote"></div></div>
+<div class="card"><h2>预算优化 · 三组弹性方案</h2>
+  <div class="ctrl"><label>情景 <select id="fscen"></select></label></div>
+  <table id="budgetTable"></table><div class="note" id="budgetNote"></div></div>
+</div>
+
+<div class="card"><h2>来源与复现</h2>
+<div class="note">全部数字由 <code>02_分析/计算脚本/analysis_engine.py</code> 生成，中间结果在 <code>02_分析/中间结果/</code>。归因基于 6,000 条旅程样本（抽样，非全量流量）；预算优化用饱和曲线 R(s)=R0·(s/s0)^α，总预算不变、各渠道占比受 min_share/max_share 约束。看板为离线单文件应用，双击即可打开。</div></div>
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.DASH_DATA;
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2});
+
+function init(){
+  D.channels.forEach(c=>$('fch').insertAdjacentHTML('beforeend',`<option>${c}</option>`));
+  [...new Set(D.series.map(r=>r.d.slice(0,7)))].forEach(m=>$('fmon').insertAdjacentHTML('beforeend',`<option>${m}</option>`));
+  [...new Set(D.attr.map(r=>r['模型']))].forEach(m=>$('fmodel').insertAdjacentHTML('beforeend',`<option>${m}</option>`));
+  [...new Set(D.budget_sum.map(r=>r['情景']))].forEach(m=>$('fscen').insertAdjacentHTML('beforeend',`<option>${m}</option>`));
+  $('fmodel').value='自设权重(引入45/临门35)'; $('fscen').value='基准';
+  ['fch','fmon','fmetric','fmodel','fscen'].forEach(id=>$(id).addEventListener('change',render));
+  $('reset').addEventListener('click',()=>{$('fch').value='all';$('fmon').value='all';$('fmetric').value='sp';render();});
+  // KPI
+  const totalSp = D.series.reduce((s,r)=>s+r.sp,0);
+  const totalRev = D.series.reduce((s,r)=>s+(r.rev||0),0);
+  const miss = D.series.filter(r=>r.rev===null).length;
+  const conv = D.series.reduce((s,r)=>s+r.cv,0);
+  $('kpis').innerHTML = [
+    ['平台口径总收入','¥'+(totalRev/1e6).toFixed(2)+'M','缺失收入单列，不按0填补'],
+    ['总消耗','¥'+(totalSp/1e6).toFixed(2)+'M','736行清洗后日报'],
+    ['平台转化数',fmt(conv),'last-click 口径转化'],
+    ['缺失收入行',miss,'占比 '+(miss/D.series.length*100).toFixed(1)+'%']
+  ].map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b><em>${x[2]}</em></div>`).join('');
+  render();
+}
+
+function render(){
+  const ch=$('fch').value, mon=$('fmon').value, metric=$('fmetric').value;
+  const rows=D.series.filter(r=>(ch==='all'||r.c===ch)&&(mon==='all'||r.d.startsWith(mon)));
+  const agg={};
+  rows.forEach(r=>{agg[r.c]=agg[r.c]||{n:0,sp:0,clk:0,imp:0,cv:0,rev:0,miss:0};
+    const a=agg[r.c];a.n++;a.sp+=r.sp;a.clk+=r.clk;a.imp+=r.imp;a.cv+=r.cv;
+    if(r.rev===null)a.miss++;else a.rev+=r.rev;});
+  const chans=Object.keys(agg).sort();
+  const mv=r=>metric==='ctr'?(r.clk/r.imp*100):r[metric];
+  const unit=metric==='sp'||metric==='rev'?'元':metric==='ctr'?'%':'次';
+  const max=Math.max(1,...chans.map(c=>Math.abs(mv(agg[c]))));
+  $('sliceInfo').textContent=`当前切片：${ch==='all'?'全部渠道':ch} × ${mon==='all'?'全部月份':mon}，共 ${rows.length} 行；指标口径与明细表同源。`;
+  $('sliceTable').innerHTML=`<tr><th>渠道</th><th>行数</th><th>${metric} (${unit})</th><th>可视化</th></tr>`+
+    chans.map(c=>`<tr><td>${c}</td><td>${agg[c].n}</td><td>${fmt(mv(agg[c]))}</td>
+      <td><div class="bar"><i style="width:${Math.max(2,Math.abs(mv(agg[c]))/max*100)}%"></i></div></td></tr>`).join('');
+  // 归因表
+  const m=$('fmodel').value;
+  const ar=D.attr.filter(r=>r['模型']===m).sort((a,b)=>b['归因收入(元)']-a['归因收入(元)']);
+  const amax=Math.max(...ar.map(r=>r['贡献占比(%)']));
+  $('attrTable').innerHTML=`<tr><th>渠道</th><th>归因收入(元)</th><th>占比(%)</th><th>可视化</th></tr>`+
+    ar.map(r=>`<tr><td>${r['渠道']}</td><td>${fmt(r['归因收入(元)'])}</td><td>${r['贡献占比(%)']}</td>
+      <td><div class="bar"><i style="width:${r['贡献占比(%)']/amax*100}%"></i></div></td></tr>`).join('');
+  $('attrNote').textContent=`四模型合计均为 550,027.21 元（闭合差额 0）。last-click 搜索广告占 65.3%，自设权重降至 47.8%；社交种草从 20.4% 升至 34.9%。`;
+  // 预算表
+  const s=$('fscen').value;
+  const br=D.budget.filter(r=>r['情景']===s).sort((a,b)=>b['建议预算(元)']-a['建议预算(元)']);
+  const sum=D.budget_sum.find(r=>r['情景']===s);
+  $('budgetTable').innerHTML=`<tr><th>渠道</th><th>基准(元)</th><th>建议(元)</th><th>变化</th></tr>`+
+    br.map(r=>`<tr><td>${r['渠道']}</td><td>${fmt(r['基准预算(元)'])}</td><td>${fmt(r['建议预算(元)'])}</td>
+      <td style="color:${r['变化(%)']>=0?'#dc2626':'#059669'}">${r['变化(%)']>0?'+':''}${r['变化(%)']}%</td></tr>`).join('');
+  $('budgetNote').textContent=`总预算 ${fmt(sum['基准总预算(元)'])} 元守恒；预计增量收入 +${fmt(sum['预计增量收入(元)'])} 元（+${sum['增量率(%)']}%）。约束：各渠道占比在 min_share/max_share 内。`;
+}
+init();
+</script></body></html>
