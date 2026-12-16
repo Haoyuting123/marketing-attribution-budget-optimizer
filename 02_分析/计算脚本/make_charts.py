@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """题目D 图表生成（SVG→HTML，Edge 渲染为 1400×720 PNG，等效 >150dpi、宽>1200px）。
-作者：202364017 李耔函
+作者：202364008 郝昱婷
 图1 不同归因模型下的渠道贡献对比
 图2 三组弹性预算方案的预计增量收入
 图3 投放月度趋势与活动期标注
@@ -25,7 +25,7 @@ font-family:"Microsoft YaHei","SimHei",sans-serif;color:#1f2937}}
 .foot{{position:absolute;bottom:18px;left:44px;font-size:11px;color:#9ca3af}}
 svg{{display:block}}
 </style></head><body><div class="wrap">{body}</div>
-<div class="foot">202364017 李耔函 · 23级大数据（商务大数据分析方向）班 · 数据来源：题目D材料包</div>
+<div class="foot">202364008 郝昱婷 · 23级大数据（商务大数据分析方向）班 · 数据来源：题目D材料包</div>
 </body></html>"""
 
 COLORS = ["#2563eb","#0891b2","#f59e0b","#7c3aed","#059669"]
