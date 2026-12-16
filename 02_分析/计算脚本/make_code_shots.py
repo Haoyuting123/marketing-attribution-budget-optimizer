@@ -18,16 +18,19 @@ SHOTS = [
 ]
 
 CSS = """*{box-sizing:border-box}body{margin:0;width:1000px;height:560px;background:#0d1b2a;color:#d6e4f0;
-font-family:"Consolas","Courier New",monospace}
-.bar{background:#13293d;padding:12px 18px;border-bottom:1px solid #1e3a54;color:#8ab4e0;font-size:13px}
-.who{float:right;color:#ffd479;font-weight:bold}
-pre{font-size:12.5px;line-height:1.55;margin:16px 20px;color:#dbe7f3}
-.cap{position:absolute;bottom:16px;left:20px;color:#6f96bd;font-size:12px}
+font-family:"Consolas","Courier New",monospace;overflow:hidden}
+.bar{background:#13293d;padding:11px 18px 9px;border-bottom:1px solid #1e3a54;color:#8ab4e0;font-size:13px}
+.bar .t{font-weight:bold;color:#b9d4ef}
+.bar .cap{display:block;margin-top:4px;color:#6f96bd;font-size:11px;font-weight:normal}
+.who{float:right;color:#ffd479;font-weight:bold;font-size:13px}
+pre{font-size:12px;line-height:1.5;margin:14px 20px;color:#dbe7f3}
 """
 if __name__ == "__main__":
     for title, code, cap in SHOTS:
-        body = (f'<div class="bar">{html.escape(title)} <span class="who">202364008 郝昱婷</span></div>'
-                f'<pre>{html.escape(code)}</pre><div class="cap">{html.escape(cap)}</div>')
+        body = (f'<div class="bar"><span class="t">{html.escape(title)}</span> '
+                f'<span class="who">202364008 郝昱婷</span>'
+                f'<span class="cap">{html.escape(cap)}</span></div>'
+                f'<pre>{html.escape(code)}</pre>')
         p = os.path.join(OUT, title+".html")
         open(p,"w",encoding="utf-8").write(f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body}</body></html>')
         print(p)
