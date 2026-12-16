@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@page{size:A4;margin:1.4cm}
+*{box-sizing:border-box}body{font-family:"Microsoft YaHei","SimSun",sans-serif;color:#111;margin:0;font-size:9.5pt;line-height:1.45}
+h1{font-size:17pt;margin:0 0 2pt;color:#16324f}
+.sub{color:#6b7280;font-size:8pt;margin-bottom:9pt}
+h2{font-size:10.5pt;margin:9pt 0 4pt;color:#16324f;border-left:3px solid #2f6fed;padding-left:6pt}
+.cards{display:flex;gap:8pt;margin:8pt 0}
+.card{flex:1;background:#f3f7fd;border-radius:5pt;padding:7pt 8pt;text-align:center}
+.card b{font-size:15pt;color:#2f6fed;display:block}
+.card span{font-size:7.5pt;color:#6b7280}
+table{width:100%;border-collapse:collapse;font-size:8pt;margin:4pt 0}
+th,td{border:1px solid #d1d5db;padding:3pt 5pt;text-align:left}
+th{background:#f3f4f6}
+ul{margin:3pt 0 3pt 15pt;padding:0}li{margin:2pt 0}
+.foot{margin-top:8pt;font-size:7.5pt;color:#9ca3af;border-top:1px solid #e5e7eb;padding-top:4pt}
+.tag{display:inline-block;background:#fff2e6;color:#b45309;border-radius:3pt;padding:0 4pt;font-size:7.5pt}
+</style></head><body>
+<h1>全渠道营销投放归因与预算优化 · 决策摘要</h1>
+<div class="sub">202364017 李耔函 · 23级大数据（商务大数据分析方向）班 · 数据来源：题目D材料包（6个月投放日报 + 6,000条旅程样本）</div>
+<div class="cards">
+<div class="card"><b>65.3%→47.8%</b><span>搜索广告：last-click vs 多触点</span></div>
+<div class="card"><b>20.4%→34.9%</b><span>社交种草被低估约14个百分点</span></div>
+<div class="card"><b>0 元</b><span>四模型归因合计闭合差额</span></div>
+<div class="card"><b>+9.80万</b><span>基准情景预计增量收入</span></div>
+</div>
+<h2>问题</h2>
+平台 last-click 报表判定搜索广告回报最高、社交种草"只花钱不产出"，但业务观察到社交投放后品牌搜索上升，二者矛盾；下季度总预算不变，需重新分配。
+<h2>方法</h2>
+清洗日报（删12条重复、19条缺失收入单列）；连续7天×4渠道手算5指标；A/B先做SRM检验（两组均1:1通过）；实现 last-click、线性、位置加权、自设权重(首45/末35) 四种归因；用边际递减饱和曲线 R(s)=R0·(s/s0)^α 在 share 上下限内优化预算。
+<h2>关键发现</h2>
+<ul>
+<li>四模型归因合计均为 550,027.21 元，闭合差额 0；搜索广告从 65.28% 降至约 48%，社交种草从 20.37% 升至约 34%——last-click 高估临门渠道、低估助攻渠道。</li>
+<li>SRM 检验 T01/T02 均严格 1:1（卡方=0）；T01 实验组转化率 5.7% 高于控制组 4.2%，方向上支持辅助触点有效。</li>
+<li>基准方案：搜索广告 44.93%（顶格）、信息流 25.08%（压底）、社交 27.44%、邮件 2.55%；三组弹性增量收入 7.99/9.80/11.73 万元。</li>
+<li>CPM 上涨 18% 后信息流预算不变——因其已在下限，变更被约束吸收；短视频仅30天数据、缺预算约束，未纳入分配。</li>
+</ul>
+<h2>建议</h2>
+<table><tr><th>优先级</th><th>建议</th><th>预期影响</th></tr>
+<tr><td>高</td><td>预算评审并列展示多模型，以搜索48%/社交34%区间讨论</td><td>避免误判辅助渠道</td></tr>
+<tr><td>高</td><td>按基准方案调整：信息流压至下限、搜索提至上限、社交加码</td><td>预计 +9.80 万元（区间 7.99—11.73 万）</td></tr>
+<tr><td>中</td><td>补短视频完整184天数据与预算上下限；做关闭社交的对照周</td><td>检验"被低估"结论</td></tr></table>
+<h2>限制 <span class="tag">结论不作超数据推断</span></h2>
+<div>归因模型非因果真相；旅程为抽样；平台收入≠增量收入；饱和参数 α 是情景假设非实测（偏差20%时预算结构稳健、增量绝对值变化较大）；短渠道仅30天；daily_spend 与 share 口径不一致已按 share 处理并澄清单说明。</div>
+<div class="foot">全部数字可由 02_分析/计算脚本/analysis_engine.py 从原始数据重跑复现 · 看板：03_应用/index.html · 完整报告见分析报告.pdf</div>
+</body></html>
