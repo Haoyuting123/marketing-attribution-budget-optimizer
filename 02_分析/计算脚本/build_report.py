@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """生成题目D分析报告 docx：沿用学校模板的封面/评分表结构，正文按约定字号。
-作者：202364017 李耔函
+作者：202364008 郝昱婷
 """
 import os, sys
 from tencent_docx import Document
@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from report_content import CONTENT
 from report_content import CONTENT as C
 
-OUT = os.path.join(BASE, "04_报告", "202364017_李耔函_D_分析报告.docx")
+OUT = os.path.join(BASE, "04_报告", "202364008_郝昱婷_D_分析报告.docx")
 REPORT_IMG = os.path.join(BASE, "04_报告")
 TPL = r"C:\Users\liuuu\Desktop\期末大作业交付包_23级大数据（商务大数据分析方向）班_混合格式_修订版_20261207\期末大作业交付包_23级大数据（商务大数据分析方向）班\23级大数据（商务大数据分析方向）班\《人工智能工具应用实践》期末大作业-23级大数据（商务大数据分析方向）班.docx"
 
@@ -48,9 +48,9 @@ p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 r = p.add_run("《人工智能工具应用实践》期末大作业"); r.bold = True; r.font.size = Pt(20); r.font.name = "黑体"
 doc.add_paragraph()
 for line in ["大作业名称：题目D 全渠道营销投放归因与预算优化助手",
-             "姓    名：李耔函", "年    级：23级",
+             "姓    名：郝昱婷", "年    级：23级",
              "专业班级：23级大数据（商务大数据分析方向）班",
-             "学    号：202364017", "指导教师：孙智广"]:
+             "学    号：202364008", "指导教师：孙智广"]:
     p = doc.add_paragraph(); p.paragraph_format.left_indent = Pt(40)
     r = p.add_run(line); r.font.size = Pt(14)
 doc.add_paragraph()
