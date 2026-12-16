@@ -17,6 +17,11 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 ET.register_namespace("w", W[1:-1])
 ET.register_namespace("r", R[1:-1])
+ET.register_namespace("a", "http://schemas.openxmlformats.org/drawingml/2006/main")
+ET.register_namespace("wp", "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing")
+ET.register_namespace("pic", "http://schemas.openxmlformats.org/drawingml/2006/picture")
+ET.register_namespace("w14", "http://schemas.microsoft.com/office/word/2010/wordml")
+ET.register_namespace("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006")
 
 def esc(t):
     return html.escape(t, quote=False)
@@ -182,6 +187,31 @@ for frag in body_xml_parts:
 # 序列化 document.xml
 new_doc = ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
+# 兜底修复：ElementTree 不会为 mc:Ignorable 属性值里的前缀（如 w14）生成 xmlns 声明，
+# 导致 Word 判定文档命名空间错误而拒绝渲染图片。这里检测并补声明。
+_NSMAP = {
+    "w14": "http://schemas.microsoft.com/office/word/2010/wordml",
+    "w15": "http://schemas.microsoft.com/office/word/2012/wordml",
+    "wp14": "http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing",
+}
+def fix_ignorable(xml_bytes):
+    s = xml_bytes.decode("utf-8")
+    m = re.search(r"mc:Ignorable=\"([^\"]+)\"", s)
+    if not m:
+        return xml_bytes
+    root_m = re.search(r"<w:document[^>]*>", s)
+    root_tag = root_m.group(0)
+    new_root = root_tag
+    for prefix in m.group(1).split():
+        if re.search(r"xmlns:%s=" % re.escape(prefix), new_root):
+            continue
+        if prefix in _NSMAP:
+            new_root = new_root[:-1] + ' xmlns:%s="%s">' % (prefix, _NSMAP[prefix])
+    if new_root != root_tag:
+        s = s.replace(root_tag, new_root, 1)
+    return s.encode("utf-8")
+new_doc = fix_ignorable(new_doc)
+
 # ---- 更新 rels：追加图片关系 ----
 rels_add = ""
 for rid, fn in img_rids.items():
@@ -189,8 +219,6 @@ for rid, fn in img_rids.items():
 rels_bytes = rels_bytes.replace("</Relationships>", rels_add + "</Relationships>")
 
 # ---- 写出新 docx（保留模板所有其他部件）----
-if os.path.exists(OUT):
-    os.remove(OUT)
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
     for n, data in parts.items():
         if n == "word/document.xml":
