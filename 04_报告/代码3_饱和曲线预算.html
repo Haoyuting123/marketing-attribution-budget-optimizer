@@ -1,0 +1,30 @@
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;width:1000px;height:560px;background:#0d1b2a;color:#d6e4f0;
+font-family:"Consolas","Courier New",monospace}
+.bar{background:#13293d;padding:12px 18px;border-bottom:1px solid #1e3a54;color:#8ab4e0;font-size:13px}
+.who{float:right;color:#ffd479;font-weight:bold}
+pre{font-size:12.5px;line-height:1.55;margin:16px 20px;color:#dbe7f3}
+.cap{position:absolute;bottom:16px;left:20px;color:#6f96bd;font-size:12px}
+</style></head><body><div class="bar">代码3_饱和曲线预算 <span class="who">202364017 李耔函</span></div><pre> 168      for name, key in zip(models, keys):
+ 169          res = attribute(journeys, key)
+ 170          model_results[key] = res
+ 171          total = sum(res.values())
+ 172          for ch in channels:
+ 173              rows.append([name, ch, r2(res.get(ch, 0.0)),
+ 174                           round(res.get(ch, 0.0)/total*100, 3) if total else 0.0])
+ 175      return rows, model_results
+ 176  
+ 177  
+ 178  # ---------- 饱和曲线与预算优化 ----------
+ 179  def response(alpha, spend_at_ref, revenue_at_ref, spend):
+ 180      &quot;&quot;&quot;边际递减响应：R(s) = R_ref * (s/s_ref)^alpha, 0&lt;alpha&lt;1。&quot;&quot;&quot;
+ 181      if spend_at_ref &lt;= 0:
+ 182          return 0.0
+ 183      return revenue_at_ref * (spend / spend_at_ref) ** alpha
+ 184  
+ 185  
+ 186  def budget_bounds(budget_rows, total_budget):
+ 187      &quot;&quot;&quot;返回按 share 口径换算的渠道预算上下限。
+ 188      口径说明：约束表同时给了 min_share/max_share 与 min_daily_spend/max_daily_spend。
+ 189      后者与实际日报量级不符（如信息流实际日均约 5496 元，而 max_daily_spend=1600），
+ 190      是不同口径的日预算示例值；本题预算优化以 share 比例约束为准（其上下限之和覆盖 100%，
+ 191      且四渠道实际占比均落在 share 区间内），daily_spend 仅作参考并单列说明。</pre><div class="cap">边际递减响应与 share 约束下总预算守恒优化</div></body></html>
