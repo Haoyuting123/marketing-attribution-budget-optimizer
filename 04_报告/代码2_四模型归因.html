@@ -1,0 +1,36 @@
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;width:1000px;height:560px;background:#0d1b2a;color:#d6e4f0;
+font-family:"Consolas","Courier New",monospace}
+.bar{background:#13293d;padding:12px 18px;border-bottom:1px solid #1e3a54;color:#8ab4e0;font-size:13px}
+.who{float:right;color:#ffd479;font-weight:bold}
+pre{font-size:12.5px;line-height:1.55;margin:16px 20px;color:#dbe7f3}
+.cap{position:absolute;bottom:16px;left:20px;color:#6f96bd;font-size:12px}
+</style></head><body><div class="bar">代码2_四模型归因 <span class="who">202364017 李耔函</span></div><pre> 104          c = [num(r[&quot;conversions&quot;]) for r in grp]
+ 105          total = sum(u)
+ 106          exp = total / 2
+ 107          # 卡方拟合优度（df=1）
+ 108          chi = sum((x - exp) ** 2 / exp for x in u)
+ 109          # df=1 时 0.05 临界 3.841
+ 110          p_lt = &quot;通过&quot; if chi &lt; 3.841 else &quot;不通过&quot;
+ 111          rates = [c[i] / u[i] for i in range(2)]
+ 112          out.append([tid, grp[0][&quot;group&quot;], grp[1][&quot;group&quot;], int(u[0]), int(u[1]),
+ 113                      round(u[0]/total*100, 2), round(u[1]/total*100, 2), r2(chi), p_lt,
+ 114                      round(rates[0]*100, 3), round(rates[1]*100, 3),
+ 115                      round((rates[1]-rates[0])*100, 3),
+ 116                      &quot;可做显著性判断&quot; if p_lt == &quot;通过&quot; else &quot;样本失衡，显著性结论降级&quot;])
+ 117      return out
+ 118  
+ 119  
+ 120  # ---------- S2：四种归因模型 ----------
+ 121  def attribute(journeys, model):
+ 122      &quot;&quot;&quot;按旅程把收入分配给路径上的每个触点。返回 {channel: attributed_revenue}。&quot;&quot;&quot;
+ 123      result = collections.defaultdict(float)
+ 124      for r in journeys:
+ 125          rev = num(r[&quot;revenue&quot;])
+ 126          if rev &lt;= 0:
+ 127              continue
+ 128          path = [c.strip() for c in r[&quot;channel_path&quot;].split(&quot;&gt;&quot;) if c.strip()]
+ 129          n = len(path)
+ 130          if n == 0:
+ 131              continue
+ 132          if model == &quot;last_click&quot;:
+ 133              weights = [0.0]*(n-1) + [1.0]</pre><div class="cap">last-click / 线性 / 位置加权 / 自设权重四种归因实现</div></body></html>
