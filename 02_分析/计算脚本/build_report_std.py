@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """纯标准库构造 docx（绕开 tencent-docx 的不稳定），含封面/评分表/正文/表格/图片。
-作者：202364017 李耔函
+作者：202364008 郝昱婷
 """
 import os, sys, zipfile, html, base64, struct
 
@@ -9,7 +9,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from report_content import CONTENT
 
-OUT = os.path.join(BASE, "04_报告", "202364017_李耔函_D_分析报告.docx")
+OUT = os.path.join(BASE, "04_报告", "202364008_郝昱婷_D_分析报告.docx")
 IMGDIR = os.path.join(BASE, "04_报告")
 
 W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
@@ -71,9 +71,9 @@ body.append(p("2026— 2027学年（1）学期", "title"))
 body.append(p("《人工智能工具应用实践》期末大作业", "title"))
 body.append(p(""))
 for line in ["大作业名称：题目D 全渠道营销投放归因与预算优化助手",
-             "姓    名：李耔函", "年    级：23级",
+             "姓    名：郝昱婷", "年    级：23级",
              "专业班级：23级大数据（商务大数据分析方向）班",
-             "学    号：202364017", "指导教师：孙智广"]:
+             "学    号：202364008", "指导教师：孙智广"]:
     body.append(p(line, "cover"))
 body.append(p(""))
 body.append(table(["评分标准","各项标准满分","学生得分","总分"],
